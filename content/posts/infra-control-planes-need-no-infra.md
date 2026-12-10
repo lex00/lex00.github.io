@@ -10,9 +10,9 @@ Control planes reveal your infra landscape. Sadly, they tend to bring their own 
 
 Some engineers reflexively reach for the database + service combo as a literal golden hammer.
 
-## What new machinery costs
+## How many ledgers do you need?
 
-Whoever hosts it, a control plane in the apply path is:
+Your git history already records who changed what and who approved it. Whoever hosts it, a control plane in the apply path keeps a second copy, and with it:
 
 - A second place where roles, approvals and audit are defined.
 - A service that holds your cloud credentials, or a path to them.
