@@ -59,7 +59,8 @@ A warden does hold a forge credential. It is a standing secret, and the one that
 ## The picture, without the machinery
 
 - [behold](https://intentius.io/behold/) draws your estate as a graph from what you already have: Terraform and Kubernetes manifests, and Pulumi from a stack export.
-- You run it on your machine or in your CI, with no cloud account.
+- The graph needs no cloud account. You run it on your machine or in your CI.
+- Given credentials, it also reads the cloud and diffs it against your files: drift per environment, a live cluster, an account's inventory. Those reads are read-only, made with the credentials of whoever started it.
 - On a pull request it comments a diagram of what a Terraform change touches.
 - It is Apache-2.0.
 
