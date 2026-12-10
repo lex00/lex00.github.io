@@ -16,7 +16,7 @@ Your git history already records who changed what and who approved it. Whoever h
 
 - A second place where roles, approvals and audit are defined.
 - A service that holds your cloud credentials, or a path to them.
-- Something that has to be up before you can apply.
+- Another endpoint that has to be up to apply a change.
 
 Your org already chose its runners and identity provider, and wrote the trust policies and approval rules to match. A workflow in your CI inherits those decisions. A control plane asks you to make them again.
 
