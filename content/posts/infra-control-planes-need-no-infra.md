@@ -24,12 +24,12 @@ Your org already chose its runners and identity provider, and wrote the trust po
 
 A lease lends the pipeline a credential for one run.
 
-- Each job trades the forge's identity token for a cloud role. No key is stored.
+- Each job trades the forge's identity token for a cloud role. No cloud key is stored.
 - Plan gets a read-only role and apply gets another, which trusts the default branch only.
 
 Delegation means the one who asks is never the one who acts.
 
-- A pull request plans with the read-only role. Its author never applies.
+- A pull request plans with the read-only role. Its author can't apply it alone.
 - A comment such as `/terragucci apply` is a request. The job that reads it holds no cloud credential. It checks the approval and the head, then starts the apply.
 - The delegate is a CI job that lives for one run and gets its own lease.
 - An approval covers one plan digest and is a row on a git branch.
@@ -38,12 +38,12 @@ Delegation means the one who asks is never the one who acts.
 
 Terraform and Pulumi put one lock in front of a whole state file or stack. The cloud already knows how to settle two writers.
 
-- [choudoufu](https://intentius.io/choudoufu/docs/) for OpenTofu and [plunge](https://intentius.io/plunge/) for Pulumi take no state lock. Each resource is a record, and every write is a conditional write to your bucket.
-- Applies to different resources run side by side. On the same resource, the first lands and the second is refused.
+- [choudoufu](https://intentius.io/choudoufu/) for OpenTofu and [plunge](https://intentius.io/plunge/) for Pulumi take no state lock. Each resource is a record, and every write is a conditional write to your bucket.
+- Applies to different resources run side by side. On the same resource, the first lands and the second waits or is refused.
 - A killed apply leaves nothing to release.
 - Ownership is a tag on the resource, which any cloud tool can list and IAM can scope a role to.
 
-No lock table and no lock service. The cloud's API decides.
+No state lock and no lock service.
 
 ## 3. Your git forge already issues leases
 
@@ -54,14 +54,14 @@ Both points rest on the forge. It issues the identity token each job trades for 
 - Deletes happen only where the policy says the warden owns the thing.
 - The warden is a job in your CI, with no server.
 
-A warden does hold a forge credential. That is the one standing secret in this picture.
+A warden does hold a forge credential. It is a standing secret, and the one that can change the rules.
 
 ## The picture, without the machinery
 
-- [behold](https://intentius.io/behold/) draws your estate as a graph from the files you already have: Terraform, Pulumi, Kubernetes manifests.
-- You run it on your machine or in your CI, with no state file and no cloud account.
-- On a pull request it comments a diagram of what the change touches.
-- It costs nothing.
+- [behold](https://intentius.io/behold/) draws your estate as a graph from what you already have: Terraform and Kubernetes manifests, and Pulumi from a stack export.
+- You run it on your machine or in your CI, with no cloud account.
+- On a pull request it comments a diagram of what a Terraform change touches.
+- It is Apache-2.0.
 
 Its Deploy button is delegation. behold holds no credentials of its own. It starts the pipeline or committed operation you already have, which runs under its own lease. With neither, it runs chant as you. In a terragucci repo it offers no write at all.
 
@@ -72,3 +72,12 @@ Its Deploy button is delegation. behold holds no credentials of its own. It star
 - Who can edit the trust policy.
 
 [terragucci](https://intentius.io/terragucci/) and [plywood](https://intentius.io/plywood/) are these pipelines for Terraform, OpenTofu and Pulumi, on GitHub, GitLab and Forgejo.
+
+## Sources
+
+- terragucci: [credentials and trust](https://intentius.io/terragucci/reference/pipeline/#credentials), [access and identity](https://intentius.io/terragucci/standards/access-and-identity/), [approvals as records](https://intentius.io/terragucci/concepts/approvals-as-records/), [apply before merge](https://intentius.io/terragucci/guides/apply-before-merge/), [locking and staleness](https://intentius.io/terragucci/concepts/locking-and-staleness/), [what your repository depends on](https://intentius.io/terragucci/reference/what-your-repository-depends-on/)
+- plywood: [scope state and cloud access](https://intentius.io/plywood/guides/scope-state-access/), [locking and staleness](https://intentius.io/plywood/concepts/locking-and-staleness/)
+- choudoufu: [resource-level concurrency](https://intentius.io/choudoufu/how-it-works/locking/), [identity markers](https://intentius.io/choudoufu/how-it-works/identity/)
+- plunge: [concurrency](https://intentius.io/plunge/how-it-works/concurrency/), [pending operations and crashes](https://intentius.io/plunge/use/pending/)
+- behold: [acting on it](https://intentius.io/behold/using/acting/), [Pulumi](https://intentius.io/behold/using/pulumi/)
+- wardens in CI: [GitHub](https://intentius.io/github-warden/CI/), [GitLab](https://intentius.io/gitlab-warden/CI/), [Forgejo](https://intentius.io/forgejo-warden/CI/)
