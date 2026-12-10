@@ -64,7 +64,7 @@ A warden does hold a forge credential. It is a standing secret, and the one that
 - On a pull request it comments a diagram of what a Terraform change touches.
 - It is Apache-2.0.
 
-Its Deploy button is delegation. behold holds no credentials of its own. It starts the pipeline or committed operation you already have, which runs under its own lease. With neither, it runs chant as you. In a terragucci repo it offers no write at all.
+Its Deploy button is delegation. It starts the pipeline or committed operation you already have, which runs under its own lease. With neither, it runs chant with your credentials. behold stores none. In a terragucci repo it offers no write at all.
 
 ## What stays yours
 
