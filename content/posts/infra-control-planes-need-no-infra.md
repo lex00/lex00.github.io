@@ -18,7 +18,7 @@ Your git history already records who changed what and who approved it. Whoever h
 - A service that holds your cloud credentials, or a path to them.
 - Another endpoint that has to be up to apply a change.
 
-Your org already chose its runners and identity provider, and wrote the trust policies and approval rules to match. A workflow in your CI inherits those decisions. A control plane asks you to make them again.
+Your org already chose its runners and identity provider, and wrote the trust policies and approval rules to match. A pipeline on those runners inherits those decisions. A control plane asks you to make them again.
 
 ## 1. Leases and delegation for pipelines
 
@@ -52,14 +52,14 @@ Both points rest on the forge. It issues the identity token each job trades for 
 - A warden ([GitHub](https://intentius.io/github-warden/), [GitLab](https://intentius.io/gitlab-warden/), [Forgejo](https://intentius.io/forgejo-warden/)) keeps forge settings in a policy file. A change is a pull request, and the pipeline applies it.
 - There is no state file. Each run reads the live settings and corrects what drifted.
 - Deletes happen only where the policy says the warden owns the thing.
-- The warden is a job in your CI, with no server.
+- The warden is a pipeline job, with no server.
 
 A warden does hold a forge credential. It is a standing secret, and the one that can change the rules.
 
 ## The picture, without the machinery
 
 - [behold](https://intentius.io/behold/) draws your estate as a graph from what you already have: Terraform and Kubernetes manifests, and Pulumi from a stack export.
-- The graph needs no cloud account. You run it on your machine or in your CI.
+- The graph needs no cloud account. You run it on a laptop or a runner.
 - Given credentials, it also reads the cloud and diffs it against your files: drift per environment, a live cluster, an account's inventory. Those reads are read-only, made with the credentials of whoever started it.
 - On a pull request it comments a diagram of what a Terraform change touches.
 - It is Apache-2.0.
