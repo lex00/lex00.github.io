@@ -2,6 +2,8 @@
 title: "Infra control planes need no infra"
 date: 2026-12-10
 draft: false
+featured_image: "img/database-golden-hammer.jpg"
+share_image: "img/database-golden-hammer-share.png"
 ---
 
 Control planes reveal your infra landscape. Sadly, they tend to bring their own infra along instead of leaning on the things your org already has.
