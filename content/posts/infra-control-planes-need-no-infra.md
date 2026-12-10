@@ -8,7 +8,7 @@ share_image: "img/database-golden-hammer-share.png"
 
 Control planes reveal your infra landscape. Sadly, they tend to bring their own infra along instead of leaning on the things your org already has.
 
-Some engineers reflexively reach for the database + service combo as a literal golden hammer, when neither is required for your infra use case.
+Some engineers reflexively reach for the database + service combo as a literal golden hammer.
 
 ## What new machinery costs
 
