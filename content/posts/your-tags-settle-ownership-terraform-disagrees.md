@@ -50,11 +50,11 @@ Terraform has three of them, and each exists because the targets are derived.
 
 Teams split the state to shorten the queue, and every split is one more boundary to migrate across.
 
-## Three kinds become two
+## choudoufu selects, where Terraform derives
 
-[choudoufu](https://intentius.io/choudoufu/) is a build of OpenTofu that selects its targets by tag. It reads the tag on each resource before every action, and the tag says who owns it. An untaggable resource is found through its tagged parent.
+[choudoufu](https://intentius.io/choudoufu/) is a build of OpenTofu that selects its targets by tag, the way a backup plan does. It reads the tag on each resource before every action, and the tag says who owns it. An untaggable resource is found through its tagged parent.
 
-So it joins the second kind. Two kinds of tool remain, and your ABAC already covers both.
+So the deriving kind is gone. Tools that are told and tools that select remain, and your ABAC already covers both.
 
 The same three org events get lighter.
 
