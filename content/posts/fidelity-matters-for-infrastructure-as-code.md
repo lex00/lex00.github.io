@@ -2,7 +2,7 @@
 title: "Fidelity matters for infrastructure-as-code"
 featured_image: "img/fidelity-three-shapes.svg"
 date: 2026-09-20
-draft: false
+draft: true
 ---
 
 Most cloud specs are JSON. Most IaC (infrastructure as code) is not.

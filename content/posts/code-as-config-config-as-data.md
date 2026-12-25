@@ -2,6 +2,7 @@
 title: "Configuration as code, and as data"
 date: 2026-07-20
 featured_image: "img/code-as-config-cover.svg"
+draft: true
 ---
 
 [Brian Grant](https://medium.com/@bgrant0607) coined the [Kubernetes Resource Model](https://kube.fm/krm-brian) and argues that configuration should be data, not a program you run to find out what it is. chant agrees.

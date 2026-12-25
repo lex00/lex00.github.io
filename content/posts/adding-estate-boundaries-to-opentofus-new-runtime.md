@@ -49,4 +49,3 @@ choudoufu tracks OpenTofu's main branch and syncs every two weeks while the new 
 - [A live demo](https://demo.intentius.io): terragucci running choudoufu across three estates
 - [Release notes](https://github.com/INTENTIUS/choudoufu/blob/main/CHANGELOG.md)
 - [Resource-level concurrency for Terraform](https://lex00.github.io/posts/resource-level-concurrency-for-terraform/)
-- [Tofu tastes better with live markers](https://lex00.github.io/posts/tofu-tastes-better-with-identity-hooks/)

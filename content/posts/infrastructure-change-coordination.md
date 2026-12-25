@@ -9,7 +9,7 @@ Coordinating applies comes down to ownership and boundaries, and the way you imp
 
 Terraform and Pulumi draw a boundary with a backend. Each backend carries one lock, so the lock sets where an estate ends, and every new boundary means another backend to run.
 
-[choudoufu](https://intentius.io/choudoufu/) for OpenTofu and [plunge](https://intentius.io/plunge/) for Pulumi draw boundaries with labels on the resources. One backend holds a record and a lock per resource, and [chant](https://intentius.io/chant/) runs both kinds of root in one workspace.
+[choudoufu](https://intentius.io/choudoufu/) for OpenTofu and [plunge](https://intentius.io/plunge/) for Pulumi draw boundaries with labels on the resources. One backend holds a record per resource and takes no state lock, and [chant](https://intentius.io/chant/) runs both kinds of root in one workspace.
 
 Five everyday operations show the difference. In each picture the top half has a backend per boundary and the bottom half has boundaries by label.
 
@@ -23,9 +23,9 @@ The queue on top buys file integrity. Coordinating people is the job of review, 
 
 ## Two applies at once
 
-A lock per backend makes runs in one estate take turns. A lock per resource lets runs on different resources go together.
+A lock per backend makes runs in one estate take turns. A record per resource lets runs on different resources go together.
 
-![Run 1 holds the edge backend's lock and run 2 waits for it. With a lock per resource, runs 1 and 2 write the DNS record and the certificate together](/img/infrastructure-change-coordination-2.png)
+![Run 1 holds the edge backend's lock and run 2 waits for it. With a record per resource, runs 1 and 2 write the DNS record and the certificate together](/img/infrastructure-change-coordination-2.png)
 
 ## Moving a resource to another estate
 
@@ -35,7 +35,7 @@ Handing a resource to another owner means moving its state between backends, or 
 
 ## An apply killed part way
 
-A run that dies holds its backend's lock until someone clears it. With a lock per resource, the next run starts straight away.
+A run that dies holds its backend's lock until someone clears it. With a record per resource there is nothing to clear, and the next run starts straight away.
 
 ![With a backend per boundary: find the held lock, clear the lock, run again. With boundaries by label: run again](/img/infrastructure-change-coordination-4.png)
 
@@ -52,6 +52,4 @@ The same cards, with comparison tables for each fork, are at [intentius.io/compa
 - [terragucci](https://intentius.io/terragucci/): plans and approvals from pull requests for Terraform, OpenTofu and Terragrunt, in your own CI, with choudoufu as an engine
 - [plywood](https://intentius.io/plywood/): the same for Pulumi, with plunge as its engine
 - [Resource-level concurrency for Terraform](https://lex00.github.io/posts/resource-level-concurrency-for-terraform/)
-- [Solving the stress of infrastructure inheritance](https://lex00.github.io/posts/solving-the-stress-of-infrastructure-inheritance/)
-- [Terraform state has three pieces](https://lex00.github.io/posts/terraform-state-has-three-pieces/)
 - [choudoufu runs on OpenTofu's new runtime](https://lex00.github.io/posts/adding-estate-boundaries-to-opentofus-new-runtime/)

@@ -3,7 +3,7 @@ title: "Leave GitHub and take your CI with you"
 date: 2026-09-02
 featured_image: "img/gitlab-migrate-cover.svg"
 tags: ["governance", "wardens", "migration"]
-draft: false
+draft: true
 ---
 
 Forge governance should be policy driven, and simple enough for anyone to setup.

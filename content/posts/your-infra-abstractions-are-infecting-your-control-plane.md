@@ -2,7 +2,7 @@
 title: "Your infra abstractions are infecting your control plane"
 date: 2026-09-15
 featured_image: "img/two-lanes.svg"
-draft: false
+draft: true
 ---
 
 Infrastructure abstractions are sexy. It's alluring to think that you can encode your opinions once and nobody else ever has to think about them.

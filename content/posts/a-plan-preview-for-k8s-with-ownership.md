@@ -2,6 +2,7 @@
 title: "A plan preview for k8s with ownership"
 date: 2026-08-28
 featured_image: "img/a-plan-preview-for-k8s-cover.svg"
+draft: true
 ---
 
 kubectl can already dry-run an apply against the real API server and show you what it would produce. 

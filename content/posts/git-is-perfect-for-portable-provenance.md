@@ -2,7 +2,7 @@
 title: "Git is perfect for portable provenance"
 date: 2026-09-29
 featured_image: "img/provenance-in-the-repo.svg"
-draft: false
+draft: true
 ---
 
 Provenance is the record of why a change exists and who stands behind it. It belongs with the code. Anyone who clones a repo can ask why a line exists and get an answer.

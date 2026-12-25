@@ -1,6 +1,7 @@
 ---
 title: "A TypeScript compiler for Kubernetes manifests"
 date: 2026-06-18
+draft: true
 ---
 
 A GitOps pipeline on Kubernetes is full of tools. Reconcilers like Flux or Argo watch git and converge the cluster. Drift gets detected and alarmed while policy engines gate what reaches the cluster at every stage.

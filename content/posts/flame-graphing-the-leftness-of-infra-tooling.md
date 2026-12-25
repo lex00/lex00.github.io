@@ -2,6 +2,7 @@
 title: "Flame graphing the leftness of infra tooling"
 date: 2026-07-27
 featured_image: "img/leftness-cover.svg"
+draft: true
 ---
 
 Last month I claimed [chant](https://intentius.io/chant/) sits to the left of other infra toolchains when it comes to execution.

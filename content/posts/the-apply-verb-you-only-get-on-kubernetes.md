@@ -1,6 +1,7 @@
 ---
 title: "The apply verb you only get on Kubernetes"
 date: 2026-07-06
+draft: true
 ---
 
 Kubernetes made something uniform that people forget was ever a choice. Every service deploys the same way. A manifest describes the desired state. `kubectl apply` hands it over and a controller makes it real. Because the verb is shared, the CI around it is shared too. A platform team writes one pipeline and a hundred services ride it, since from its point of view they are all the same operation.

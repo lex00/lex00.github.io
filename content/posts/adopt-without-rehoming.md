@@ -1,7 +1,7 @@
 ---
 title: "Adopt infrastructure without re-homing it"
 date: 2026-09-10
-draft: false
+draft: true
 featured_image: "img/adopt-stamps-hero.svg"
 ---
 

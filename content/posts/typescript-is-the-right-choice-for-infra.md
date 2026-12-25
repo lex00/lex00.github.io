@@ -2,6 +2,7 @@
 title: "TypeScript is the right choice for infra"
 date: 2026-07-26
 featured_image: "img/config-as-code-as-data-cover.svg"
+draft: true
 ---
 
 Typed configuration languages are one fix for YAML hell.  [Pkl](https://pkl-lang.org/), [CUE](https://cuelang.org/), and [KCL](https://kcl-lang.io/) give you types, value constraints, and a compiler.

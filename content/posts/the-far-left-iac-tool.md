@@ -1,6 +1,7 @@
 ---
 title: "The far-left IaC tool"
 date: 2026-06-03
+draft: true
 ---
 
 Everyone is shifting left. It's the safest opinion in infrastructure, and most tools honor it by shifting left exactly one notch and calling it a platform.

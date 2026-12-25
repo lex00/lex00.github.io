@@ -62,8 +62,6 @@ Then run the post's "Kill an apply" test if you have Docker: against a local AWS
 
 - [terragucci: locking and staleness](https://intentius.io/terragucci/concepts/locking-and-staleness/)
 - [choudoufu: concurrency](https://intentius.io/choudoufu/docs/model/concurrency/)
-- [Tofu tastes better with live markers](https://lex00.github.io/posts/tofu-tastes-better-with-identity-hooks/)
-- [choudoufu cuts terralith optimization time in half](https://lex00.github.io/posts/choudoufu-cuts-terralith-optimization-time-in-half/)
 
 ## Sources
 

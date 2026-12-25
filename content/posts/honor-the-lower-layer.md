@@ -1,7 +1,7 @@
 ---
 title: "Honor the lower layer"
 date: 2026-07-19
-draft: false
+draft: true
 ---
 
 This post makes one narrow claim, one you should check rather than take on faith.

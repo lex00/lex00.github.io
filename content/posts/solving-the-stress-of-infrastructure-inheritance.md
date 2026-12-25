@@ -1,7 +1,7 @@
 ---
 title: "Solving the stress of infrastructure inheritance"
 date: 2026-09-12
-draft: false
+draft: true
 featured_image: "img/inheritance-import-adopt-hero.svg"
 ---
 

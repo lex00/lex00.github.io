@@ -44,5 +44,4 @@ Anyone who opens the page can run Cypher in their own browser.
 
 - [The graph database](https://intentius.io/behold/using/graph-database/)
 - [Exporting a static page](https://intentius.io/behold/using/export/)
-- [Queryable Infrastructure](/posts/queryable-infrastructure/)
 - [LadybugDB](https://ladybugdb.com/)

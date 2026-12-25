@@ -2,7 +2,7 @@
 title: "A billion proofs a day"
 date: 2026-08-15
 featured_image: "img/billion-proofs-cover.svg"
-draft: false
+draft: true
 ---
 
 Amazon's Automated Reasoning Group just published [a decade of reflections](https://www.amazon.science/blog/a-decade-of-mathematical-certainty-reflections-on-the-automated-reasoning-group).

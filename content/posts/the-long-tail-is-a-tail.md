@@ -1,7 +1,7 @@
 ---
 title: "The long tail is a tail"
 date: 2026-07-25
-draft: false
+draft: true
 featured_image: "img/the-long-tail-cover.svg"
 ---
 

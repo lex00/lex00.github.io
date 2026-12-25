@@ -1,6 +1,7 @@
 ---
 title: "chant keeps the spec"
 date: 2026-05-27
+draft: true
 ---
 
 [chant](https://intentius.io/chant/) is built around the target spec. Its types come from the spec, and its output is the spec.

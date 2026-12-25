@@ -2,7 +2,7 @@
 title: "choudoufu cuts terralith optimization time in half"
 date: 2026-08-25
 featured_image: "img/this-is-choudoufu.jpg"
-draft: false
+draft: true
 ---
 
 [choudoufu](https://intentius.io/choudoufu/docs/) is a fork of OpenTofu with [live markers](https://lex00.github.io/posts/tofu-tastes-better-with-identity-hooks/).

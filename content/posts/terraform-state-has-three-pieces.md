@@ -2,7 +2,7 @@
 title: "Terraform state has three pieces"
 date: 2026-08-19
 featured_image: "img/three-pieces-cover.svg"
-draft: false
+draft: true
 ---
 
 Terraform's state file does three jobs: it says which live resource an address refers to, it holds values the cloud has nowhere to put, and it records that an effect happened. One file ended up doing all three, so everything it persists sits behind a single permission boundary and a single lock.

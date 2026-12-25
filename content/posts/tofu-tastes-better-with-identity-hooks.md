@@ -1,7 +1,7 @@
 ---
 title: "Tofu tastes better with live markers"
 date: 2026-08-23
-draft: false
+draft: true
 ---
 
 Outside of k8s, infra tooling generally has pretty specific way of looking at ownership. They keep a ledger, and if a resource is in the ledger, the tool owns it. This simplicity feels so powerful, and it is, as long as you never get tasked with migration of the ledger across org boundaries.

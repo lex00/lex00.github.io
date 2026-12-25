@@ -1,7 +1,7 @@
 ---
 title: "Terraform state at scale the easy way"
 date: 2026-09-06
-draft: false
+draft: true
 featured_image: "img/state-easy-way-cover.svg"
 ---
 

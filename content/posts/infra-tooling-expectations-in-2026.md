@@ -1,7 +1,7 @@
 ---
 title: "Infra tooling expectations in 2026"
 date: 2026-09-09
-draft: false
+draft: true
 ---
 
 {{< inline-svg src="expectations-hero.svg" alt="chant and choudoufu are two independent tools. chant takes typed source across many platforms; choudoufu is an OpenTofu fork for AWS. Either or both feed your git forge, on GitHub, GitLab or Forgejo, where the pipeline is generated and the gate lives in git. From there the estate is applied, and every resource in your cloud carries an owner tag. Your IAM gates on that tag, including calls made from the CLI or console that never went through the tool. behold sits alongside, reading the whole estate as a read-only graph." >}}

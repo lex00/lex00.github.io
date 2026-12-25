@@ -3,7 +3,7 @@ title: "Governance for GitHub, GitLab, and Forgejo"
 date: 2026-09-01
 featured_image: "img/governance-wardens-cover.svg"
 tags: ["governance", "wardens"]
-draft: false
+draft: true
 ---
 
 Getting all your forge settings and repo configs aligned can take some effort.

@@ -1,6 +1,7 @@
 ---
 title: "Policy belongs left of the platform"
 date: 2026-07-17
+draft: true
 ---
 
 HashiCorp shipped tfpolicy, and it is a good step. tfpolicy puts provider and module rules next to resource rules in one HCL policy language and runs them earlier than Sentinel did. Provider and module rules run pre-plan before a download. Resource rules run at plan and computed values get checked at apply. Teams write their policy in the same language as their infrastructure.

@@ -1,7 +1,7 @@
 ---
 title: "Down to earth infra dependencies"
 date: 2026-09-11
-draft: false
+draft: true
 featured_image: "img/down-to-earth-hero.svg"
 ---
 

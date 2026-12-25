@@ -2,7 +2,7 @@
 title: "Anthropic reached the same list"
 date: 2026-08-14
 featured_image: "img/anthropic-same-list-cover.svg"
-draft: false
+draft: true
 ---
 
 Anthropic published [how they secure an AI-native software development lifecycle](https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle). Claude writes roughly 80% of the code merged there, so no control that depends on a human reading everything survives.

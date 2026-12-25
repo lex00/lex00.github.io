@@ -2,6 +2,7 @@
 title: "Queryable Infrastructure"
 date: 2026-07-28
 featured_image: "img/queryable-infrastructure-cover.svg"
+draft: true
 ---
 
 Agentic ops means agents need to query your infra on demand. If the live details of your estate are fragmented this can lead to extra lookups costing time and tokens.

@@ -7,6 +7,7 @@ aliases:
   - /posts/aws-bench-chant-vs-terraform-scenario-1/
   - /posts/aws-bench-chant-vs-pulumi-scenario-1/
   - /posts/aws-bench-chant-vs-alchemy-scenario-1/
+draft: true
 ---
 
 Scenario 1 is done. aws-bench puts an agent in front of a live AWS estate and grades its answers.
