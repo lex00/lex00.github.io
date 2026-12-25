@@ -62,11 +62,11 @@ The same three org events get lighter.
 |---|---|
 | An app changes teams | A tag edit, by a role trusted with both teams' tags |
 | A team wants its own boundary | A tag fence in IAM, the kind you already run |
-| A team grows | Applies to different resources all land |
+| A team grows | Applies run at the same time |
 
 ## Where the lock went
 
-Terraform's lock protects one shared file that every run rewrites. choudoufu keeps one small record per resource, so two applies to different resources both land. The backend stays, and ownership is decoupled from it.
+Terraform's lock protects one shared file that every run rewrites. choudoufu keeps one small record per resource, so two applies to different resources run at the same time. The backend stays, and ownership is decoupled from it.
 
 One caveat. Two applies that change the same setting on one resource should still take turns, or the last one wins.
 
