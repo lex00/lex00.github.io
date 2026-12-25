@@ -52,7 +52,7 @@ Teams split the state to shorten the queue, and every split is one more boundary
 
 ## choudoufu selects, where Terraform derives
 
-[choudoufu](https://intentius.io/choudoufu/) is a build of OpenTofu that selects its targets by tag, the way a backup plan does. It reads the tag on each resource before every action, and the tag says who owns it. An untaggable resource is found through its tagged parent.
+[choudoufu](https://intentius.io/choudoufu/) is a build of OpenTofu that selects its targets by tag on every run. It reads the tag on each resource before every action, and the tag says who owns it. An untaggable resource is found through its tagged parent.
 
 So the deriving kind is gone. Tools that are told and tools that select remain, and your ABAC already covers both.
 
