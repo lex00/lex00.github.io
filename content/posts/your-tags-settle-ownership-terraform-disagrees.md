@@ -14,7 +14,7 @@ The tool can see your ABAC, yet trusts its own record anyway.
 
 ## Your ABAC
 
-Your org has tags. It governs who may write them, and it fences roles by them. This is [ABAC](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html), and it is settled practice. The tags say who owns each resource, and the cloud checks them on every call.
+Your org has tags. It governs who may write them, and it fences roles by them. This is [ABAC](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html), attribute-based access control, and it is settled practice. A tag such as `team=payments` says who owns a resource, and the cloud checks it on every call.
 
 ## Three kinds of tool
 
@@ -22,15 +22,15 @@ Ask any tool where it gets its targets. There are three answers.
 
 - Some are told. You hand them an ID and they act on it.
 - Some select. A backup plan finds its volumes by tag on every run.
-- Terraform derives. It works its targets out from a record of its own earlier runs.
+- Terraform derives. It works its targets out from your configuration and a record of its own earlier runs.
 
-Your ABAC covers the first two in full. The role is fenced by tag, and the cloud checks each call. The third kind arrives with a list of its own.
+Your ABAC covers the first two in full. The role is fenced by tag, and the cloud checks each call. The third kind arrives with a list of its own. IAM decides whether a call is allowed, and the list decides which resources Terraform treats as its own.
 
 ## They see it, and ignore it
 
-The derived list is the state file. For ownership, Terraform treats it as the authority. A resource belongs to a root because that root's state file lists it, and the team that can write the file owns everything in it.
+The derived list is the state file. For ownership, Terraform treats it as the authority. A resource belongs to a configuration because its state file lists it, and the team that can write the file owns everything in it.
 
-Terraform sees your ABAC perfectly well. On the question of ownership, it overrules it.
+Retag a resource to team B. It stays in team A's state, and team A's next apply still manages it. Terraform can read the tag, and for ownership it follows the file.
 
 ## The baggage ops
 
@@ -45,24 +45,24 @@ Terraform has three of them, and each exists because the targets are derived.
 | The op | The org event | The work |
 |---|---|---|
 | Migrate | An app changes teams | `terraform state mv`, with applies paused |
-| Split | A team wants its own boundary | A new root, then a migration into it |
-| Queue and unlock | Two people apply at once | One waits for the other |
+| Split | A team wants its own boundary | A new state file, then a migration into it |
+| Queue and unlock | A team grows | Applies wait on one lock, and a stuck lock is cleared by hand |
 
 Teams split the state to shorten the queue, and every split is one more boundary to migrate across.
 
 ## choudoufu selects, where Terraform derives
 
-[choudoufu](https://intentius.io/choudoufu/) is a build of OpenTofu that selects its targets by tag on every run. It reads the tag on each resource before every action, and the tag says who owns it. An untaggable resource is found through its tagged parent.
+[choudoufu](https://intentius.io/choudoufu/) is a build of OpenTofu, the open source fork of Terraform, that selects its targets by tag on every run. It reads the tag on each resource before every action, and the tag says who owns it. An untaggable resource is found through its tagged parent.
 
-So the deriving kind is gone. Tools that are told and tools that select remain, and your ABAC already covers both.
+So it is a selector now. Your ABAC already covers tools that are told and tools that select.
 
 The same three org events get lighter.
 
 | The org event | With the tag as the authority |
 |---|---|
-| An app changes teams | A label edit, made by a role that names both estates |
+| An app changes teams | A tag edit, by a role trusted with both teams' tags |
 | A team wants its own boundary | A tag fence in IAM, the kind you already run |
-| Two people apply at once | Both land when they change different resources |
+| A team grows | Applies to different resources all land |
 
 ## Where the lock went
 
